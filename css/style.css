@@ -310,6 +310,69 @@ ul{list-style:none;}
 .expense-item .ei-del{color:#ccc;cursor:pointer;padding:4px;font-size:14px;}
 .expense-item .ei-del:hover{color:#e55;}
 
+/* 存款概览条（记账页常驻） */
+.expense-savings-strip{margin:8px 16px 0;padding:7px 12px;border-radius:10px;background:rgba(255,255,255,.78);border:1px solid #E0F2FE;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:#64748b;cursor:pointer;flex-shrink:0;}
+.expense-savings-strip b{color:#0f172a;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;}
+.expense-savings-strip .ess-right{color:#0284c7;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums;}
+.expense-savings-strip .ess-empty{color:#94a3b8;}
+
+/* 存款卡片 */
+.savings-card{background:linear-gradient(160deg,#E0F2FE 0%,#F0F9FF 55%,#FFFFFF 100%);border:1px solid #BAE6FD;border-radius:16px;padding:16px;color:#1e1e1e;box-shadow:0 1px 3px rgba(0,0,0,.04);position:relative;overflow:hidden;}
+.savings-card::after{content:'';position:absolute;right:-34px;top:-44px;width:130px;height:130px;border-radius:50%;background:rgba(56,189,248,.10);pointer-events:none;}
+.sc-head{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#0369a1;letter-spacing:1px;position:relative;z-index:1;}
+.sc-set{background:#fff;border:1px solid #BAE6FD;color:#0369a1;font-size:11px;padding:5px 10px;border-radius:8px;cursor:pointer;letter-spacing:0;}
+.sc-set:active{transform:scale(.96);}
+.sc-total{font-size:28px;font-weight:800;color:#1e1e1e;margin:8px 0 2px;letter-spacing:.3px;font-variant-numeric:tabular-nums;position:relative;z-index:1;}
+.sc-sub{font-size:10px;color:#999;position:relative;z-index:1;}
+.sc-split{display:flex;gap:8px;margin-top:12px;position:relative;z-index:1;}
+.sc-cell{flex:1;background:rgba(255,255,255,.8);border:1px solid #E0F2FE;border-radius:10px;padding:8px 10px;min-width:0;}
+.sc-cell .k{font-size:10px;color:#888;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sc-cell .v{font-size:14px;font-weight:700;color:#1e1e1e;font-variant-numeric:tabular-nums;}
+.sc-cell.locked .v{color:#b45309;}
+.sc-cell.avail .v{color:#0284c7;}
+.sc-cell.avail .v.neg{color:#dc2626;}
+.sc-goal{margin-top:12px;padding-top:10px;border-top:1px dashed #BAE6FD;position:relative;z-index:1;}
+.sc-goal-top{display:flex;justify-content:space-between;font-size:11px;color:#888;margin-bottom:6px;gap:8px;}
+.sc-goal-top b{color:#1e1e1e;font-weight:700;}
+.sc-bar{height:6px;border-radius:99px;background:#E0F2FE;overflow:hidden;}
+.sc-bar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#38bdf8,#7dd3fc);transition:width .35s ease;}
+.sc-goal-bottom{display:flex;justify-content:space-between;font-size:10px;color:#999;margin-top:5px;gap:8px;}
+.sc-empty{text-align:center;padding:14px 0 4px;position:relative;z-index:1;}
+.sc-empty .t{font-size:12px;color:#666;margin-bottom:10px;}
+
+/* 存款设置表单 */
+.savings-settings{background:#fff;border-radius:14px;padding:12px;box-shadow:0 1px 3px rgba(0,0,0,.04);}
+.ss-title{font-size:13px;font-weight:700;color:#334155;margin-bottom:8px;}
+.ss-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.ss-row label{font-size:12px;color:#888;min-width:56px;flex-shrink:0;}
+.ss-row input{flex:1;width:100%;border:1px solid #BAE6FD;border-radius:10px;padding:7px 10px;background:#fff;font-size:13px;}
+.ss-pct{flex:1;display:flex;align-items:center;gap:6px;min-width:0;}
+.ss-pct span{font-size:11px;color:#94a3b8;white-space:nowrap;}
+.ss-tip{font-size:10px;color:#94a3b8;line-height:1.6;margin:2px 0 10px;}
+.ss-actions{display:flex;gap:8px;}
+.ss-actions button{flex:1;padding:8px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;border:none;}
+.ss-actions button:active{transform:scale(.98);}
+.ss-cancel{background:#F0F9FF;color:#64748b;}
+.ss-save{background:#1e1e1e;color:#F0F9FF;}
+
+/* 月份切换 / 每月花费 */
+.expense-month-bar{display:flex;align-items:center;justify-content:space-between;background:#fff;border-radius:12px;padding:6px 8px;box-shadow:0 1px 3px rgba(0,0,0,.04);}
+.exp-month-btn{width:32px;height:32px;border-radius:9px;border:none;background:#E0F2FE;color:#0369a1;font-size:18px;line-height:1;cursor:pointer;}
+.exp-month-btn:active:not(:disabled){transform:scale(.94);}
+.exp-month-btn:disabled{opacity:.3;cursor:default;}
+.exp-month-label{font-size:13px;font-weight:700;color:#334155;}
+.expense-month-meta{font-size:11px;color:#94a3b8;text-align:center;margin:-4px 0 0;}
+.expense-monthly{background:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 1px 3px rgba(0,0,0,.04);}
+.em-title{display:flex;justify-content:space-between;font-size:11px;color:#94a3b8;margin-bottom:6px;}
+.em-row{display:flex;align-items:center;gap:8px;padding:5px 0;cursor:pointer;border-radius:6px;}
+.em-row .m{width:38px;font-size:11px;color:#94a3b8;flex-shrink:0;}
+.em-row .bar{flex:1;height:8px;border-radius:99px;background:#F1F5F9;overflow:hidden;}
+.em-row .bar i{display:block;height:100%;border-radius:99px;background:#BAE6FD;transition:width .3s ease;}
+.em-row .bar i.on{background:#0ea5e9;}
+.em-row .amt{width:66px;text-align:right;font-size:11px;font-weight:600;color:#64748b;font-variant-numeric:tabular-nums;flex-shrink:0;}
+.em-row.on .m{color:#0f172a;font-weight:700;}
+.em-row.on .amt{color:#0f172a;}
+
 /* ==================== 18. Secret ==================== */
 .secret-desk{display:flex;flex-direction:column;align-items:center;padding:20px;gap:20px;}
 .secret-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;max-width:220px;margin:0 auto;justify-items:center;}

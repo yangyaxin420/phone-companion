@@ -9,10 +9,10 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#ecf6f8">
-<meta name="app-version" content="v5.5.5 (2026.09.20)">
+<meta name="app-version" content="v5.6.1 (2026.11.28)">
 <title>我的手机</title>
-<link rel="stylesheet" href="css/style.css?v=52">
-<link rel="stylesheet" href="css/track.css?v=52">
+<link rel="stylesheet" href="css/style.css?v=55">
+<link rel="stylesheet" href="css/track.css?v=55">
 </head>
 <body>
 
@@ -94,6 +94,7 @@
       <button class="expense-tab" data-tab="income" onclick="switchExpenseTab('income')">收入</button>
       <button class="expense-tab" data-tab="stats" onclick="switchExpenseTab('stats')">统计</button>
     </div>
+    <div class="expense-savings-strip" id="expSavingsStrip" onclick="openSavingsFromStrip()"></div>
     <div class="expense-page scroll-y">
       <!-- 记账表单 -->
       <div class="expense-form">
@@ -120,7 +121,37 @@
         <div class="expense-list" id="expDetailList"></div>
       </div>
       <div id="expenseStatsArea" style="display:none;">
+        <!-- 存款总览 -->
+        <div class="savings-card" id="savingsCard"></div>
+        <div class="savings-settings" id="savingsSettings" style="display:none;">
+          <div class="ss-title">存款设置</div>
+          <div class="ss-row">
+            <label>当前存款</label>
+            <input type="number" id="svBase" step="0.01" min="0" placeholder="0.00">
+          </div>
+          <div class="ss-row">
+            <label>固定比例</label>
+            <div class="ss-pct"><input type="number" id="svPct" step="1" min="0" max="100" placeholder="30"><span>%</span></div>
+          </div>
+          <div class="ss-row">
+            <label>存钱目标</label>
+            <input type="number" id="svGoal" step="0.01" min="0" placeholder="50000">
+          </div>
+          <div class="ss-tip">「当前存款」会作为新的起点，之后记账的收支自动增减；固定比例部分视为不可动用。目标填 0 表示暂不设目标。</div>
+          <div class="ss-actions">
+            <button class="ss-cancel" onclick="closeSavingsSettings()">取消</button>
+            <button class="ss-save" onclick="saveSavingsSettings()">保存</button>
+          </div>
+        </div>
+        <!-- 月份切换 -->
+        <div class="expense-month-bar">
+          <button class="exp-month-btn" id="expMonthPrev" onclick="expShiftMonth(-1)" aria-label="上个月">‹</button>
+          <div class="exp-month-label" id="expMonthLabel">—</div>
+          <button class="exp-month-btn" id="expMonthNext" onclick="expShiftMonth(1)" aria-label="下个月">›</button>
+        </div>
         <div class="expense-summary" id="expSummary"></div>
+        <div class="expense-month-meta" id="expMonthMeta"></div>
+        <div class="expense-monthly" id="expMonthlyList"></div>
         <div class="expense-stats-tabs">
           <button class="expense-stats-tab active" data-stab="expense" onclick="switchStatsTab('expense')">支出分类</button>
           <button class="expense-stats-tab" data-stab="income" onclick="switchStatsTab('income')">收入分类</button>
@@ -1099,29 +1130,29 @@
 </div><!-- phone-frame -->
 
 <!-- script moved to external files -->
-<script src="js/utils.js?v=52"></script>
-    <script src="js/photo.js?v=52"></script>
-<script src="js/app.js?v=52"></script>
-<script src="js/weather.js?v=52"></script>
-<script src="js/tasks.js?v=52"></script>
-<script src="js/expense.js?v=52"></script>
-<script src="js/chat.js?v=52"></script>
-<script src="js/question.js?v=52"></script>
-<script src="js/secret.js?v=52"></script>
-<script src="js/moments.js?v=52"></script>
-<script src="js/persona.js?v=52"></script>
-<script src="js/daily.js?v=52"></script>
-<script src="js/tide.js?v=52"></script>
-<script src="js/companion.js?v=52"></script>
-<script src="js/settings.js?v=52"></script>
-<script src="js/track.js?v=52"></script>
-<script src="js/heart.js?v=52"></script>
-<script src="js/steps.js?v=52"></script>
-<script src="js/report.js?v=52"></script>
-<script src="js/breathe.js?v=52"></script>
-<script src="js/band.js?v=52"></script>
-<script src="js/sleep.js?v=52"></script>
-<script src="js/course.js?v=52"></script>
+<script src="js/utils.js?v=55"></script>
+    <script src="js/photo.js?v=55"></script>
+<script src="js/app.js?v=55"></script>
+<script src="js/weather.js?v=55"></script>
+<script src="js/tasks.js?v=55"></script>
+<script src="js/expense.js?v=55"></script>
+<script src="js/chat.js?v=55"></script>
+<script src="js/question.js?v=55"></script>
+<script src="js/secret.js?v=55"></script>
+<script src="js/moments.js?v=55"></script>
+<script src="js/persona.js?v=55"></script>
+<script src="js/daily.js?v=55"></script>
+<script src="js/tide.js?v=55"></script>
+<script src="js/companion.js?v=55"></script>
+<script src="js/settings.js?v=55"></script>
+<script src="js/track.js?v=55"></script>
+<script src="js/heart.js?v=55"></script>
+<script src="js/steps.js?v=55"></script>
+<script src="js/report.js?v=55"></script>
+<script src="js/breathe.js?v=55"></script>
+<script src="js/band.js?v=55"></script>
+<script src="js/sleep.js?v=55"></script>
+<script src="js/course.js?v=55"></script>
 <script>
 /* ==================== 初始化 ==================== */
 function init() {
