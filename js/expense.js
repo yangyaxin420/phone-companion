@@ -32,12 +32,14 @@ function getExpSavings() {
     return {
       base: Number(s.base) || 0,
       offsetNet: Number(s.offsetNet) || 0,
+      // 固定不能花的金额；旧数据只有 lockedPct，读取时会折算成固定金额并保存
+      lockedAmount: s.lockedAmount == null ? null : Math.max(0, Number(s.lockedAmount) || 0),
       lockedPct: s.lockedPct == null ? 30 : Math.max(0, Math.min(100, Number(s.lockedPct))),
       goal: Number(s.goal) || 0,
       configured: !!s.configured
     };
   } catch (e) {
-    return { base: 0, offsetNet: 0, lockedPct: 30, goal: 0, configured: false };
+    return { base: 0, offsetNet: 0, lockedAmount: null, lockedPct: 30, goal: 0, configured: false };
   }
 }
 function saveExpSavings(cfg) {
@@ -53,7 +55,14 @@ function getSavingsSnapshot() {
   const cfg = getExpSavings();
   const net = expRound2(expNet(getExpRecords()));
   const total = expRound2(cfg.base + net - cfg.offsetNet);
-  const locked = expRound2(total > 0 ? total * cfg.lockedPct / 100 : 0);
+  let locked;
+  if (cfg.lockedAmount == null) {
+    // 兼容旧版按比例锁定的数据：折算成固定金额并落盘，之后不再随存款浮动
+    locked = expRound2(total > 0 ? total * cfg.lockedPct / 100 : 0);
+    if (cfg.configured) { cfg.lockedAmount = locked; saveExpSavings(cfg); }
+  } else {
+    locked = expRound2(cfg.lockedAmount);
+  }
   const available = expRound2(total - locked);
   const goal = expRound2(cfg.goal);
   const progress = goal > 0 ? Math.max(0, Math.min(100, total / goal * 100)) : 0;
@@ -94,17 +103,17 @@ function renderSavingsCard() {
       '<div class="sc-goal-top"><span>存钱目标 <b>' + fmtMoney(s.goal) + '</b></span><span>' + s.progress.toFixed(0) + '%</span></div>' +
       '<div class="sc-bar"><i style="width:' + s.progress.toFixed(1) + '%"></i></div>' +
       '<div class="sc-goal-bottom"><span>' + (s.remain > 0 ? '还差 ' + fmtMoney(s.remain) : '目标已达成 🎉') + '</span>' +
-      '<span>固定 ' + s.cfg.lockedPct + '% 不可花</span></div></div>';
+      '<span>锁定 ' + fmtMoney(s.locked) + '</span></div></div>';
   } else {
     goalHtml = '<div class="sc-goal"><div class="sc-goal-bottom"><span>还没设存钱目标</span>' +
-      '<span>固定 ' + s.cfg.lockedPct + '% 不可花</span></div></div>';
+      '<span>锁定 ' + fmtMoney(s.locked) + '</span></div></div>';
   }
   card.innerHTML =
     '<div class="sc-head"><span>我的存款</span><button class="sc-set" onclick="openSavingsSettings()">⚙ 设置</button></div>' +
     '<div class="sc-total">' + fmtMoney(s.total) + '</div>' +
     '<div class="sc-sub">存款总额 · 随记账自动增减</div>' +
     '<div class="sc-split">' +
-      '<div class="sc-cell locked"><div class="k">固定不能花（' + s.cfg.lockedPct + '%）</div><div class="v">' + fmtMoney(s.locked) + '</div></div>' +
+      '<div class="sc-cell locked"><div class="k">固定不能花</div><div class="v">' + fmtMoney(s.locked) + '</div></div>' +
       '<div class="sc-cell avail"><div class="k">可用余额</div><div class="v' + (s.available < 0 ? ' neg' : '') + '">' + fmtMoney(s.available) + '</div></div>' +
     '</div>' + goalHtml;
 }
@@ -114,7 +123,7 @@ function openSavingsSettings() {
   if (!box) return;
   const s = getSavingsSnapshot();
   document.getElementById('svBase').value = s.cfg.configured ? s.total.toFixed(2) : '';
-  document.getElementById('svPct').value = s.cfg.lockedPct;
+  document.getElementById('svLocked').value = s.cfg.configured ? s.locked : '';
   document.getElementById('svGoal').value = s.goal > 0 ? s.goal : '';
   box.style.display = 'block';
   if (box.scrollIntoView) box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -125,15 +134,15 @@ function closeSavingsSettings() {
 }
 function saveSavingsSettings() {
   const base = parseFloat(document.getElementById('svBase').value);
-  const pct = parseFloat(document.getElementById('svPct').value);
+  const locked = parseFloat(document.getElementById('svLocked').value || '0');
   const goal = parseFloat(document.getElementById('svGoal').value || '0');
   if (!isFinite(base) || base < 0) { alert('请输入有效的当前存款金额'); return; }
-  if (!isFinite(pct) || pct < 0 || pct > 100) { alert('固定比例请填 0 ~ 100 之间的数字'); return; }
+  if (!isFinite(locked) || locked < 0) { alert('固定不能花的金额请填 0 或正数'); return; }
   if (!isFinite(goal) || goal < 0) { alert('存钱目标请填 0 或正数'); return; }
   saveExpSavings({
     base: expRound2(base),
     offsetNet: expRound2(expNet(getExpRecords())),
-    lockedPct: expRound2(pct),
+    lockedAmount: expRound2(locked),
     goal: expRound2(goal),
     configured: true
   });
