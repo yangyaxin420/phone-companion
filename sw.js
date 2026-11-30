@@ -1,5 +1,5 @@
-const CACHE = 'phone-v44';
-const SW_VERSION = 44;
+const CACHE = 'phone-v45';
+const SW_VERSION = 45;
 
 self.addEventListener('install', e => {
   console.log('[SW] Install v' + SW_VERSION);

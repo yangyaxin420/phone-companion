@@ -59,7 +59,10 @@ function getSavingsSnapshot() {
   if (cfg.lockedAmount == null) {
     // 兼容旧版按比例锁定的数据：折算成固定金额并落盘，之后不再随存款浮动
     locked = expRound2(total > 0 ? total * cfg.lockedPct / 100 : 0);
-    if (cfg.configured) { cfg.lockedAmount = locked; saveExpSavings(cfg); }
+    if (cfg.configured) {
+      cfg.lockedAmount = locked;
+      try { saveExpSavings(cfg); } catch (e) {}
+    }
   } else {
     locked = expRound2(cfg.lockedAmount);
   }
